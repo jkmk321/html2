@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Photography | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles for the Easter Egg Game Container */
+        #game-container {
+            display: none; /* Hidden by default */
+            text-align: center;
+            background: #111; /* Dark background for the game contrast */
+            padding: 40px 0;
+            margin-top: 50px;
+            border-top: 5px solid #333;
+        }
+        canvas {
+            background: #000;
+            display: block;
+            margin: 0 auto;
+            border: 2px solid #555;
+            cursor: none;
+        }
+        .game-ui {
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        /* Make the trigger word look clickable once discovered */
+        #game-trigger { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a id="game-trigger" onclick="launchGame()">Photography</a> 
+        <a href="design.html">Design</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="container">
+        <header style="padding: 40px 0; text-align: center;">
+            <h1 style="text-transform: uppercase; letter-spacing: 10px;">Photography</h1>
+        </header>
+        
+        <div class="bento-grid">
+            <div class="bento-item wide"><img src="p1.jpg"></div>
+            <div class="bento-item"><img src="p2.jpg"></div>
+            <div class="bento-item tall"><img src="p3.jpg"></div>
+            <div class="bento-item"><img src="p4.jpg"></div>
+            <div class="bento-item"><img src="p5.jpg"></div>
+            <div class="bento-item wide"><img src="p6.jpg"></div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <div class="game-ui">
+            SCORE: <span id="score">0</span> | LIVES: <span id="lives">3</span>
+        </div>
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+        <p style="color: #666; margin-top: 10px;">ARROWS to move | F to fire</p>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        function launchGame() {
+            const container = document.getElementById('game-container');
+            container.style.display = 'block';
+            container.scrollIntoView({ behavior: 'smooth' });
+            initGame(); // Function inside game.js
+        }
+    </script>
+</body>
+</html>

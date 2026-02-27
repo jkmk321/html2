@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="photography.html">Photography</a>
+        <a href="design.html">Design</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <section class="hero-slider">
+        <img src="slide1.jpg" class="slide active">
+        <img src="slide2.jpg" class="slide">
+        <img src="slide3.jpg" class="slide">
+        <img src="slide4.jpg" class="slide">
+        <img src="slide5.jpg" class="slide">
+    </section>
+
+    <div class="container">
+        <div class="home-grid">
+            <div class="home-item">
+                <img src="feature1.jpg" alt="Work 1">
+                <p>Digital composition focusing on urban geometry and minimal silhouettes.</p>
+            </div>
+            <div class="home-item">
+                <img src="feature2.jpg" alt="Work 2">
+                <p>Brand identity exploration for sustainable high-fashion boutiques.</p>
+            </div>
+            <div class="home-item">
+                <img src="feature3.jpg" alt="Work 3">
+                <p>Editorial photography focusing on the texture of natural elements.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 3000); // 3-second rotation
+    </script>
+</body>
+</html>
